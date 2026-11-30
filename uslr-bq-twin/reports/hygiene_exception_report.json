@@ -1,0 +1,263 @@
+{
+  "model_slug": "uslr",
+  "workbook_name": "Uslr202409_remediated.xlsx",
+  "file_size_mb": 10.88,
+  "archetype": "Standard Acyclic Time-Series Model",
+  "vintage_tag": "202409",
+  "sheet_count": 44,
+  "total_populated_cells": 446698,
+  "total_formula_cells": 371634,
+  "mes_score": 93.88,
+  "mhs_score": 79.64,
+  "mdr_score": 20.36,
+  "mri_score": 87.47,
+  "readiness_tier": "Tier 1 \u2014 Fast-Track Automated Port",
+  "recommended_action": "Direct Google Sheets + Cloud Run solver + BigQuery ML deployment.",
+  "decision": "CONDITIONAL_GO",
+  "decision_rationale": [
+    "Passed hard extractability blockers (MES=93.9%, MRI=87.5%), with 4 warning(s) requiring reviewer verification in the Git PR.",
+    "[WARNING:SNAPSHOT_EXTERNAL_LINKS] External Workbook Links Snapshotted from Cached Values (98.5% cached) (affected=11464).",
+    "[WARNING:EVALUATED_CELL_ERROR] Evaluated Formula Cell Errors (#REF!, #VALUE!, #DIV/0!, #NAME?) (affected=303).",
+    "[WARNING:HARDCODED_ISLAND_IN_FORMULA_RUN] Hardcoded Numeric Islands Interrupting Time-Series Formula Runs (affected=9).",
+    "[WARNING:ELEVATED_DEFECT_OR_MODERATE_MRI] Moderate Readiness / Elevated Defect Rate (MRI=87.5%, MDR=20.4%) (affected=1)."
+  ],
+  "exceptions": [
+    {
+      "code": "SNAPSHOT_EXTERNAL_LINKS",
+      "severity": "WARNING",
+      "sub_metric": "E4/H4",
+      "title": "External Workbook Links Snapshotted from Cached Values (98.5% cached)",
+      "affected_count": 11464,
+      "sample_locations": [
+        "Historical_LinksIn!AI13",
+        "Historical_LinksIn!AJ13",
+        "Historical_LinksIn!AK13",
+        "Historical_LinksIn!AL13",
+        "Historical_LinksIn!AM13",
+        "Historical_LinksIn!AN13",
+        "Historical_LinksIn!AO13",
+        "Historical_LinksIn!AP13",
+        "Historical_LinksIn!AQ13",
+        "Historical_LinksIn!AR13"
+      ],
+      "remediation": "External [N]Sheet!Cell links will be materialized into dt_external_links using cached baseline values unless peer workbooks are supplied."
+    },
+    {
+      "code": "EVALUATED_CELL_ERROR",
+      "severity": "WARNING",
+      "sub_metric": "H1",
+      "title": "Evaluated Formula Cell Errors (#REF!, #VALUE!, #DIV/0!, #NAME?)",
+      "affected_count": 303,
+      "sample_locations": [
+        "Historical_LinksIn!AQ82",
+        "Historical_LinksIn!V92",
+        "Historical_LinksIn!W92",
+        "Historical_LinksIn!X92",
+        "Historical_LinksIn!Y92",
+        "Historical_LinksIn!Z92",
+        "Historical_LinksIn!AA92",
+        "Historical_LinksIn!AB92",
+        "Historical_LinksIn!AC92",
+        "Historical_LinksIn!AD92"
+      ],
+      "remediation": "Inspect flagged formula cells; fix broken references or guard intentional zero-divisors with IFERROR()."
+    },
+    {
+      "code": "HARDCODED_ISLAND_IN_FORMULA_RUN",
+      "severity": "WARNING",
+      "sub_metric": "H2",
+      "title": "Hardcoded Numeric Islands Interrupting Time-Series Formula Runs",
+      "affected_count": 9,
+      "sample_locations": [
+        "Historical_LinksIn!Z46",
+        "Historical_LinksIn!AD46",
+        "Historical_LinksIn!AB105",
+        "Historical_LinksIn!AK262",
+        "Historical_LinksIn!AK264",
+        "Historical_LinksIn!AK266",
+        "Historical_LinksIn!AK268",
+        "Historical_LinksIn!AK270",
+        "Historical_LinksIn!AK272"
+      ],
+      "remediation": "Confirm whether static overrides inside R1C1 series are intentional historical actuals or accidental paste-values."
+    },
+    {
+      "code": "ELEVATED_DEFECT_OR_MODERATE_MRI",
+      "severity": "WARNING",
+      "sub_metric": "MRI/MDR",
+      "title": "Moderate Readiness / Elevated Defect Rate (MRI=87.5%, MDR=20.4%)",
+      "affected_count": 1,
+      "sample_locations": [],
+      "remediation": "Proceed with Conditional-Go; verify flagged defect coordinates against parity report in the Git PR."
+    },
+    {
+      "code": "UNLOCKED_DRAG_REFERENCE_DRIFT",
+      "severity": "INFO",
+      "sub_metric": "H2",
+      "title": "Unlocked Relative Reference Drift in Dragged Formulas",
+      "affected_count": 188,
+      "sample_locations": [
+        "Links Out!H94",
+        "Links Out!H95",
+        "Links Out!L99",
+        "Links Out!M99",
+        "Links Out!N99",
+        "Links Out!O99",
+        "Links Out!P99",
+        "Links Out!Q99",
+        "Links Out!R99",
+        "Links Out!S99"
+      ],
+      "remediation": "Add '$' row/column anchors to lookup table ranges in dragged formulas."
+    }
+  ],
+  "extractability_metrics": [
+    {
+      "code": "E1",
+      "title": "Formula & UDF Portability",
+      "applicable": true,
+      "effective_weight": 0.4375,
+      "score": 99.78,
+      "summary": "371,634 formulas (0 XLL UDF, 5,351 CSE/OFFSET/_xlfn, 0 opaque/failed-XLL)"
+    },
+    {
+      "code": "E2",
+      "title": "Macro & Procedural Transparency",
+      "applicable": false,
+      "effective_weight": 0.0,
+      "score": null,
+      "summary": "N/A (Macro-free)"
+    },
+    {
+      "code": "E3",
+      "title": "Graph & Convergence Determinism",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 99.51,
+      "summary": "Acyclic DAG, 735 volatile cells"
+    },
+    {
+      "code": "E4",
+      "title": "External Feed & Connection Decoupling",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 79.76,
+      "summary": "11,464 ext-link cells (98.5% cached) across 46 books, 0 XLL feed cells; connections.xml=False"
+    },
+    {
+      "code": "E5",
+      "title": "Time-Series & R1C1 Regularity",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 88.59,
+      "summary": "16.3x R1C1 compression (367,436 cells -> 22,607 patterns)"
+    }
+  ],
+  "hygiene_metrics": [
+    {
+      "code": "H1",
+      "title": "Evaluated Cell Error Cleanliness",
+      "applicable": true,
+      "effective_weight": 0.25,
+      "score": 73.79,
+      "summary": "2,585 error cells ({'#N/A': 131, '#VALUE!': 1993, '#DIV/0!': 48, '#REF!': 413}), 0 intentional NA() excluded"
+    },
+    {
+      "code": "H2",
+      "title": "Formula Continuity & Drag Integrity",
+      "applicable": true,
+      "effective_weight": 0.25,
+      "score": 83.92,
+      "summary": "2,053 island/drift cells + 15 fill glitches across 375,630 series cells"
+    },
+    {
+      "code": "H3",
+      "title": "Reference & Named-Range Validity",
+      "applicable": true,
+      "effective_weight": 0.2,
+      "score": 99.99,
+      "summary": "13 dead formula refs; 0/2578 (0.0%) #REF! defined names"
+    },
+    {
+      "code": "H4",
+      "title": "External Link & Vintage Hygiene",
+      "applicable": true,
+      "effective_weight": 0.2,
+      "score": 77.16,
+      "summary": "69 declared links (23 unused, 8 vintage-drift, 31 local/ghost)"
+    },
+    {
+      "code": "H5",
+      "title": "Calculation State & Sheet Hygiene",
+      "applicable": true,
+      "effective_weight": 0.1,
+      "score": 47.86,
+      "summary": "calcCompleted=0, dead_tabs=3, empty_style_bloat=59.3%"
+    }
+  ],
+  "candidate_assumption_sheets": [
+    "Historical_LinksIn",
+    "Historical",
+    "CrudeYield05",
+    "KeyInputs",
+    "NewMayaYield",
+    "MarsYield",
+    "NewLLSYield",
+    "NewUSECYield",
+    "Yardsticks2022",
+    "NewIsthmusYield",
+    "CrudeYield04",
+    "ProductDiffYields",
+    "VGO Yield",
+    "Yld_old"
+  ],
+  "candidate_timeseries_sheets": [
+    "UPLOAD - Annual",
+    "Historical_LinksIn",
+    "Links Out",
+    "Historical",
+    "Basis",
+    "Crude",
+    "KeyInputs",
+    "Links In",
+    "Octane",
+    "Dashboard",
+    "Margin",
+    "New York",
+    "Product Diffs",
+    "VGO",
+    "US Naphtha HCK_new",
+    "New Spec Products",
+    "Yardstick",
+    "Carbon",
+    "Yardstick_C02Aftertax",
+    "USEC_Yardstick Rev",
+    "USEC_Yardstick",
+    "Ref_IRR",
+    "Caribbean",
+    "CCLP",
+    "Table_XII_3",
+    "Yardstick_RIN",
+    "YS_old",
+    "Cushing",
+    "LLS-USEC Basis",
+    "Slide_Data"
+  ],
+  "vba_modules": [],
+  "is_iterative_calc": false,
+  "iterate_count": 1,
+  "telemetry": {
+    "xll_udf_cells": 0,
+    "opaque_cells": 0,
+    "cse_or_adv_cells": 5351,
+    "volatile_cells": 735,
+    "unintentional_error_cells": 2585,
+    "intentional_na_cells": 0,
+    "drag_and_island_cells": 2053,
+    "fill_glitch_cells": 15,
+    "dead_formula_refs": 13,
+    "broken_defined_names": 0,
+    "external_links_declared": 69
+  },
+  "evaluated_at_utc": "2026-11-30T22:41:34.809854+00:00"
+}

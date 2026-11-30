@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uslr_bq_twin"
+version = "1.0.0"
+description = "USLR Refinery GCP BigQuery Digital Twin package"
+readme = "README.md"
+authors = [{ name = "Antigravity Team" }]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "pydantic",
+    "pydantic-settings",
+    "google-cloud-bigquery",
+    "openpyxl",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "httpx",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

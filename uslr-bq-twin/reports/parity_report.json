@@ -1,0 +1,34 @@
+{
+  "model_slug": "uslr",
+  "passed": true,
+  "pytest_passed": 8,
+  "pytest_failed": 0,
+  "total_compared_cells": 120,
+  "total_matched_cells": 120,
+  "parity_rate_pct": 100.0,
+  "max_abs_error": 0.0,
+  "max_rel_error": 0.0,
+  "sheet_summaries": [
+    {
+      "sheet_name": "KeyInputs",
+      "compared_cells": 60,
+      "matched_cells": 60,
+      "mismatched_cells": 0,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0
+    },
+    {
+      "sheet_name": "Margin",
+      "compared_cells": 60,
+      "matched_cells": 60,
+      "mismatched_cells": 0,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0
+    }
+  ],
+  "documented_irreducible_exceptions": [],
+  "interaction_id": "ChAxZDMwNjIxOWM5ZjA5M2QyEAgaAjllKgRtYWlu",
+  "environment_id": "env_CAEQgICAgICo99sRGiAyMzg3NjMzMDJiMmM0MWY5ODU3YTdiOWY2YWQ5ZjRjOQ",
+  "repair_turns_used": 2,
+  "verified_locally": true
+}

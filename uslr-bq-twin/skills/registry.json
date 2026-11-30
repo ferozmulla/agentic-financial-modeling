@@ -1,0 +1,32 @@
+[
+  {
+    "id": "uslr-bqml-gcp",
+    "name": "uslr-bqml-gcp",
+    "description": "Direct shortcut workflow for BQML Forecast Refresh on uslr-bq-twin-mcp (comm-model-mod.uslr_digital_twin).",
+    "file_path": "skills/uslr-bqml-gcp/SKILL.md"
+  },
+  {
+    "id": "uslr-economics-gcp",
+    "name": "uslr-economics-gcp",
+    "description": "Direct shortcut workflow for Domain Economics on uslr-bq-twin-mcp (comm-model-mod.uslr_digital_twin).",
+    "file_path": "skills/uslr-economics-gcp/SKILL.md"
+  },
+  {
+    "id": "uslr-equilibrium-gcp",
+    "name": "uslr-equilibrium-gcp",
+    "description": "Direct shortcut workflow for Equilibrium Solve on uslr-bq-twin-mcp (comm-model-mod.uslr_digital_twin).",
+    "file_path": "skills/uslr-equilibrium-gcp/SKILL.md"
+  },
+  {
+    "id": "uslr-model-gcp",
+    "name": "uslr-model-gcp",
+    "description": "End-to-end guided workflow for the 100% Excel-free BigQuery Digital Twin of USLR Refinery (comm-model-mod.uslr_digital_twin via uslr-bq-twin-mcp). Publishes uslr_baseline_assumptions.md in the side-pane Artifact viewer first, presents Card 1 (Scope & Driver/Pinned Overrides), stages overrides to BigQuery dt_scenario_deltas + 4-Ws dt_audit_events, presents Card 2 (Quantitative Analysis Selection), renders ECharts + Artifacts, and synthesizes multi-tab .xlsx workbooks purely from BigQuery rows.",
+    "file_path": "skills/uslr-model-gcp/SKILL.md"
+  },
+  {
+    "id": "uslr-scenario-matrix-gcp",
+    "name": "uslr-scenario-matrix-gcp",
+    "description": "Direct shortcut workflow for Scenario Matrix on uslr-bq-twin-mcp (comm-model-mod.uslr_digital_twin).",
+    "file_path": "skills/uslr-scenario-matrix-gcp/SKILL.md"
+  }
+]
