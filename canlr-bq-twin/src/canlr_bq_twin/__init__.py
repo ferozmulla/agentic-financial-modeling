@@ -1,2 +1,0 @@
-"""Canlr BigQuery Digital Twin package."""
-__version__ = "1.0.0"
