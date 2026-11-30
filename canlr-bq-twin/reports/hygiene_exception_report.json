@@ -1,0 +1,232 @@
+{
+  "model_slug": "canlr",
+  "workbook_name": "Canlr202409_remediated.xlsx",
+  "file_size_mb": 8.5,
+  "archetype": "Circular Equilibrium Time-Series Model",
+  "vintage_tag": "202409",
+  "sheet_count": 40,
+  "total_populated_cells": 407377,
+  "total_formula_cells": 346590,
+  "mes_score": 92.69,
+  "mhs_score": 81.74,
+  "mdr_score": 18.26,
+  "mri_score": 87.76,
+  "readiness_tier": "Tier 1 \u2014 Fast-Track Automated Port",
+  "recommended_action": "Direct Google Sheets + Cloud Run solver + BigQuery ML deployment.",
+  "decision": "CONDITIONAL_GO",
+  "decision_rationale": [
+    "Passed hard extractability blockers (MES=92.7%, MRI=87.8%), with 3 warning(s) requiring reviewer verification in the Git PR.",
+    "[WARNING:SNAPSHOT_EXTERNAL_LINKS] External Workbook Links Snapshotted from Cached Values (100.0% cached) (affected=51373).",
+    "[WARNING:EVALUATED_CELL_ERROR] Evaluated Formula Cell Errors (#REF!, #VALUE!, #DIV/0!, #NAME?) (affected=401).",
+    "[WARNING:ELEVATED_DEFECT_OR_MODERATE_MRI] Moderate Readiness / Elevated Defect Rate (MRI=87.8%, MDR=18.3%) (affected=1)."
+  ],
+  "exceptions": [
+    {
+      "code": "SNAPSHOT_EXTERNAL_LINKS",
+      "severity": "WARNING",
+      "sub_metric": "E4/H4",
+      "title": "External Workbook Links Snapshotted from Cached Values (100.0% cached)",
+      "affected_count": 51373,
+      "sample_locations": [
+        "Links In!B8",
+        "Links In!C8",
+        "Links In!D8",
+        "Links In!E8",
+        "Links In!F8",
+        "Links In!G8",
+        "Links In!H8",
+        "Links In!I8",
+        "Links In!J8",
+        "Links In!K8"
+      ],
+      "remediation": "External [N]Sheet!Cell links will be materialized into dt_external_links using cached baseline values unless peer workbooks are supplied."
+    },
+    {
+      "code": "EVALUATED_CELL_ERROR",
+      "severity": "WARNING",
+      "sub_metric": "H1",
+      "title": "Evaluated Formula Cell Errors (#REF!, #VALUE!, #DIV/0!, #NAME?)",
+      "affected_count": 401,
+      "sample_locations": [
+        "Links In!E84",
+        "Links In!E85",
+        "Links In!E86",
+        "Links In!N88",
+        "Links In!O88",
+        "Links In!P88",
+        "Links In!Q88",
+        "Links In!R88",
+        "Links In!I91",
+        "Links In!J91"
+      ],
+      "remediation": "Inspect flagged formula cells; fix broken references or guard intentional zero-divisors with IFERROR()."
+    },
+    {
+      "code": "ELEVATED_DEFECT_OR_MODERATE_MRI",
+      "severity": "WARNING",
+      "sub_metric": "MRI/MDR",
+      "title": "Moderate Readiness / Elevated Defect Rate (MRI=87.8%, MDR=18.3%)",
+      "affected_count": 1,
+      "sample_locations": [],
+      "remediation": "Proceed with Conditional-Go; verify flagged defect coordinates against parity report in the Git PR."
+    },
+    {
+      "code": "UNLOCKED_DRAG_REFERENCE_DRIFT",
+      "severity": "INFO",
+      "sub_metric": "H2",
+      "title": "Unlocked Relative Reference Drift in Dragged Formulas",
+      "affected_count": 99,
+      "sample_locations": [
+        "Links In!I209",
+        "Links In!J209",
+        "Links In!K209",
+        "Links In!L209",
+        "Links In!M209",
+        "Links In!N209",
+        "Links In!O209",
+        "Links In!P209",
+        "Links Out!E32",
+        "Links Out!AS472"
+      ],
+      "remediation": "Add '$' row/column anchors to lookup table ranges in dragged formulas."
+    }
+  ],
+  "extractability_metrics": [
+    {
+      "code": "E1",
+      "title": "Formula & UDF Portability",
+      "applicable": true,
+      "effective_weight": 0.4375,
+      "score": 100.0,
+      "summary": "346,590 formulas (0 XLL UDF, 1 CSE/OFFSET/_xlfn, 0 opaque/failed-XLL)"
+    },
+    {
+      "code": "E2",
+      "title": "Macro & Procedural Transparency",
+      "applicable": false,
+      "effective_weight": 0.0,
+      "score": null,
+      "summary": "N/A (Macro-free)"
+    },
+    {
+      "code": "E3",
+      "title": "Graph & Convergence Determinism",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 84.82,
+      "summary": "Iterative (iterateCount=100), 254 volatile cells"
+    },
+    {
+      "code": "E4",
+      "title": "External Feed & Connection Decoupling",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 79.41,
+      "summary": "51,373 ext-link cells (100.0% cached) across 57 books, 0 XLL feed cells; connections.xml=False"
+    },
+    {
+      "code": "E5",
+      "title": "Time-Series & R1C1 Regularity",
+      "applicable": true,
+      "effective_weight": 0.1875,
+      "score": 96.78,
+      "summary": "27.4x R1C1 compression (346,492 cells -> 12,627 patterns)"
+    }
+  ],
+  "hygiene_metrics": [
+    {
+      "code": "H1",
+      "title": "Evaluated Cell Error Cleanliness",
+      "applicable": true,
+      "effective_weight": 0.25,
+      "score": 66.09,
+      "summary": "5,290 error cells ({'#VALUE!': 3803, '#REF!': 1311, '#N/A': 170, '#DIV/0!': 6}), 0 intentional NA() excluded"
+    },
+    {
+      "code": "H2",
+      "title": "Formula Continuity & Drag Integrity",
+      "applicable": true,
+      "effective_weight": 0.25,
+      "score": 75.67,
+      "summary": "4,425 island/drift cells + 10 fill glitches across 346,605 series cells"
+    },
+    {
+      "code": "H3",
+      "title": "Reference & Named-Range Validity",
+      "applicable": true,
+      "effective_weight": 0.2,
+      "score": 99.91,
+      "summary": "100 dead formula refs; 0/487 (0.0%) #REF! defined names"
+    },
+    {
+      "code": "H4",
+      "title": "External Link & Vintage Hygiene",
+      "applicable": true,
+      "effective_weight": 0.2,
+      "score": 85.85,
+      "summary": "59 declared links (2 unused, 18 vintage-drift, 22 local/ghost)"
+    },
+    {
+      "code": "H5",
+      "title": "Calculation State & Sheet Hygiene",
+      "applicable": true,
+      "effective_weight": 0.1,
+      "score": 91.45,
+      "summary": "calcCompleted=1, dead_tabs=1, empty_style_bloat=42.1%"
+    }
+  ],
+  "candidate_assumption_sheets": [
+    "Worldscale",
+    "Pipeline"
+  ],
+  "candidate_timeseries_sheets": [
+    "Links In",
+    "Links Out",
+    "UPLOAD - Annual",
+    "NetbackAnalysis",
+    "Worldscale",
+    "Tanker Rates",
+    "Tariffs",
+    "Condensate",
+    "Chicago",
+    "Chicago Full Cost Margins",
+    "Wood River",
+    "Cushing",
+    "USGC",
+    "Field Netback",
+    "Chicago Refining",
+    "USGC Refining",
+    "Chicago Return",
+    "Product Pricing",
+    "Diffs_for_Visuals",
+    "Group3 Refining",
+    "Philadelphia Refining",
+    "Puget Sound_LA",
+    "Philadelphia",
+    "Puget Sound_LA Refining",
+    "VGO",
+    "Montreal",
+    "Sarnia",
+    "Vancouver",
+    "Quebec",
+    "Saint John, NB",
+    "Japan"
+  ],
+  "vba_modules": [],
+  "is_iterative_calc": true,
+  "iterate_count": 1,
+  "telemetry": {
+    "xll_udf_cells": 0,
+    "opaque_cells": 0,
+    "cse_or_adv_cells": 1,
+    "volatile_cells": 254,
+    "unintentional_error_cells": 5290,
+    "intentional_na_cells": 0,
+    "drag_and_island_cells": 4425,
+    "fill_glitch_cells": 10,
+    "dead_formula_refs": 100,
+    "broken_defined_names": 0,
+    "external_links_declared": 59
+  },
+  "evaluated_at_utc": "2026-11-30T19:26:43.134291+00:00"
+}

@@ -1,0 +1,10 @@
+openpyxl
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+numpy
+scipy
+pyyaml
+httpx
+google-cloud-bigquery
